@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wandb-skinny"
+version = "0.21.0.post1"
+description = "W&B Python client with an in-process browser transport"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {file = "LICENSE"}
+dependencies = [
+    "click>=7.1,!=8.0.0", "packaging", "platformdirs", "pydantic==2.10.6",
+    "pyyaml", "requests>=2,<3", "sentry-sdk>=2", "typing-extensions>=4.8,<5",
+    "protobuf>=3.19,<7", "gitpython>=1.0.0,!=3.1.29",
+]
+
+[tool.setuptools.packages.find]
+include = ["wandb*"]
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.package-data]
+wandb = ["*.proto", "*.json", "py.typed"]
