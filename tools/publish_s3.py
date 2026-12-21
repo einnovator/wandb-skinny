@@ -63,7 +63,7 @@ def publish(bucket: str, region: str, wheels: list[Path]) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("wheels", nargs="+", type=Path)
-    parser.add_argument("--bucket", default="einnovtor-pep")
+    parser.add_argument("--bucket", default="einnovator-pipy")
     parser.add_argument("--region", default="eu-west-1")
     args = parser.parse_args()
     publish(args.bucket, args.region, args.wheels)
